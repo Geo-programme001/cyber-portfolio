@@ -1197,6 +1197,10 @@ a {
 
 /* PROJECTS SECTION */
 
+/* ==========================================
+   SELECTED PROJECTS — CYBER PORTFOLIO
+========================================== */
+
 .projects-section {
   padding: 100px 0 110px;
   border-top: 1px solid var(--border);
@@ -1224,27 +1228,39 @@ a {
   line-height: 1.8;
 }
 
+/* Project grid */
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 22px;
+  align-items: stretch;
 }
 
+/* Base project card */
+
 .project-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-width: 0;
   flex-direction: column;
+  overflow: hidden;
   padding: 26px;
-  background: rgba(10, 16, 12, 0.88);
+  background: rgba(10, 16, 12, 0.92);
   border: 1px solid var(--border);
-  transition: border-color 0.25s ease,
-              transform 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .project-card:hover {
   border-color: var(--green);
   transform: translateY(-4px);
 }
+
+/* Card metadata */
 
 .project-card-top {
   display: flex;
@@ -1289,6 +1305,8 @@ a {
   line-height: 1.8;
 }
 
+/* Technology tags */
+
 .project-tech {
   display: flex;
   flex-wrap: wrap;
@@ -1303,6 +1321,8 @@ a {
   font-size: 0.7rem;
 }
 
+/* Project links */
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
@@ -1315,15 +1335,142 @@ a {
 
 .project-links a {
   color: var(--green);
+  text-decoration: none;
 }
 
 .project-links a:hover {
   text-decoration: underline;
 }
 
+.project-links a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
 .project-link-placeholder {
   color: var(--muted);
 }
+
+/* ==========================================
+   FEATURED AJEP — CYBER BACKGROUND
+========================================== */
+
+
+.project-card--featured {
+  grid-column: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 26px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #07100b;
+  border: 1px solid var(--green);
+}
+
+
+/* Screenshot behind the content */
+
+.project-card--featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 10, 7, 0.94) 0%,
+      rgba(4, 10, 7, 0.76) 38%,
+      rgba(4, 10, 7, 0.18) 100%
+    ),
+    url("/images/ajep-apparels.png");
+
+  
+background-size: auto, contain;
+background-position: center, center right;
+background-repeat: no-repeat;
+  opacity: 1;
+  transition: transform 0.5s ease;
+}
+
+/* Subtle cyber grid overlay */
+.project-card--featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      rgba(65, 255, 163, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(65, 255, 163, 0.055) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
+
+/* Keep content readable above the background */
+.project-card--featured .project-card-top,
+.project-card--featured .project-category,
+.project-card--featured h3,
+.project-card--featured .project-description,
+.project-card--featured .project-tech,
+.project-card--featured .project-links,
+.project-card--featured .project-domain {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card--featured h3 {
+  max-width: 680px;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.project-card--featured .project-description {
+  max-width: 590px;
+}
+
+.project-card--featured .project-tech span {
+  border-color: rgba(65, 255, 163, 0.3);
+  background: rgba(4, 10, 7, 0.5);
+}
+
+.project-card--featured .project-links {
+  max-width: 590px;
+  border-color: rgba(65, 255, 163, 0.28);
+}
+
+.project-card--featured:hover {
+  border-color: #41ffa3;
+  box-shadow: 0 0 28px rgba(65, 255, 163, 0.1);
+}
+
+.project-card--featured:hover::before {
+  transform: scale(1.025);
+}
+
+.project-domain {
+  display: block;
+  margin-top: 24px;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
 
 @media (max-width: 700px) {
   .projects-section {
@@ -1331,24 +1478,48 @@ a {
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
   .project-card {
     padding: 22px;
   }
+
+  .project-card--featured {
+    grid-column: auto;
+    min-height: 420px;
+    padding: 24px 22px;
+  }
+
+  .project-card--featured::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 10, 7, 0.78),
+        rgba(4, 10, 7, 0.95)
+      ),
+      url("/images/ajep-apparels.png") center / cover no-repeat;
+  }
+
+  .project-card--featured h3 {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-  .project-card {
+  .project-card,
+  .project-card--featured::before {
     transition: none;
   }
 
-  .project-card:hover {
+  .project-card:hover,
+  .project-card--featured:hover::before {
     transform: none;
   }
 }
-
 
 
 .typing-text {
@@ -1369,5 +1540,49 @@ a {
 @keyframes typing-blink {
   to {
     visibility: hidden;
+  }
+}
+
+
+/* Responsive project screenshot */
+.featured-project-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 24px;
+  overflow: hidden;
+  background: #07100b;
+  border: 1px solid rgba(65, 255, 163, 0.25);
+}
+
+.featured-project-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.preview-label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 9px;
+  background: rgba(4, 10, 7, 0.9);
+  border: 1px solid rgba(65, 255, 163, 0.35);
+  color: var(--green);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+/* Mobile preview */
+@media (max-width: 700px) {
+  .featured-project-preview {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 20px;
+  }
+
+  .featured-project-preview img {
+    object-fit: contain;
   }
 }

@@ -18,23 +18,24 @@ I will add it to test it.*/ }
 const projects = [
   {
     number: '01',
+    title: 'AJEP Apparels',
+    category: 'FULL-STACK DEVELOPMENT',
+    description:
+      'A full-stack e-commerce platform built with Django, featuring product catalogues, customer accounts, shopping cart functionality, and order workflows.',
+    technologies: ['Python', 'Django', 'JavaScript', 'PostgreSQL'],
+    status: 'LIVE',
+    github: '',
+    demo: 'https://ajepapparels.com',
+    image: '/images/ajep-apparels.png',
+  },
+  {
+    number: '02',
     title: 'AI-Based Intrusion Detection',
     category: 'MACHINE LEARNING / CYBERSECURITY',
     description:
       'A machine-learning project exploring how network traffic data can be classified to identify normal and potentially malicious connections using the NSL-KDD dataset.',
     technologies: ['Python', 'Scikit-learn', 'Pandas', 'NSL-KDD'],
     status: 'RESEARCH & DEVELOPMENT',
-    github: '',
-    demo: '',
-  },
-  {
-    number: '02',
-    title: 'AJEP Apparels',
-    category: 'FULL-STACK WEB DEVELOPMENT',
-    description:
-      'An e-commerce website built with Django, featuring product categories, product management, and support for apparel variants.',
-    technologies: ['Python', 'Django', 'HTML', 'CSS'],
-    status: 'IN DEVELOPMENT',
     github: '',
     demo: '',
   },
@@ -570,6 +571,7 @@ function App() {
 </section>
 {/*I will add it to test it.*/
 }
+
 <section className="projects-section" id="projects">
   <div className="projects-heading">
     <p className="eyebrow">
@@ -589,58 +591,95 @@ function App() {
   </div>
 
   <div className="projects-grid">
-    {projects.map((project) => (
-      <article className="project-card" key={project.number}>
-        <div className="project-card-top">
-          <span className="project-number">{project.number}</span>
-          <span className="project-status">{project.status}</span>
-        </div>
+    {projects.map((project) => {
+      const isFeatured = project.title === "AJEP Apparels";
 
-        <p className="project-category">{project.category}</p>
+      return (
+        <article
+          className={`project-card ${
+            isFeatured ? "project-card--featured" : ""
+          }`}
+          key={project.number}
+        >
+          <div className="project-card-top">
+            <span className="project-number">
+              {project.number}
+            </span>
 
-        <h3>{project.title}</h3>
+            <span className="project-status">
+              {project.status}
+            </span>
+          </div>
+             
+{isFeatured && (
+  <div className="featured-project-preview">
+    <img
+      src="/images/ajep-apparels.png"
+      alt="Preview of the AJEP Apparels online store"
+      loading="lazy"
+    />
+    <span className="preview-label">
+      LIVE SITE // PREVIEW
+    </span>
+  </div>
+)}
 
-        <p className="project-description">
-          {project.description}
-        </p>
 
-        <div className="project-tech">
-          {project.technologies.map((technology) => (
-            <span key={technology}>{technology}</span>
-          ))}
-        </div>
+          <p className="project-category">
+            {project.category}
+          </p>
 
-        <div className="project-links">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              VIEW CODE ↗
-            </a>
-          )}
+          <h3>{project.title}</h3>
 
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noreferrer"
-            >
-              LIVE DEMO ↗
-            </a>
-          )}
+          <p className="project-description">
+            {project.description}
+          </p>
 
-          {!project.github && !project.demo && (
-            <span className="project-link-placeholder">
-              LINKS COMING SOON
+          <div className="project-tech">
+            {project.technologies.map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
+          </div>
+
+          <div className="project-links">
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LIVE DEMO ↗
+              </a>
+            )}
+
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                VIEW CODE ↗
+              </a>
+            )}
+
+            {!project.github && !project.demo && (
+              <span className="project-link-placeholder">
+                LINKS COMING SOON
+              </span>
+            )}
+          </div>
+
+          {isFeatured && (
+            <span className="project-domain">
+              AJEPAPPARELS.COM ↗
             </span>
           )}
-        </div>
-      </article>
-    ))}
+        </article>
+      );
+    })}
   </div>
 </section>
+
 {/*I will add it to test it.*/}
 
 <section className="about-section" id="about">
