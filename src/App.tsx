@@ -607,9 +607,6 @@ function App() {
       alt="Preview of the AJEP Apparels online store"
       loading="lazy"
     />
-    <span className="preview-label">
-      LIVE SITE // PREVIEW
-    </span>
   </div>
 )}
 
