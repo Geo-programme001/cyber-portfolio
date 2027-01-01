@@ -39,17 +39,6 @@ const projects = [
     github: '',
     demo: '',
   },
-  {
-    number: '03',
-    title: 'Annastat Website Concept',
-    category: 'BUSINESS WEB DESIGN',
-    description:
-      'A website concept created specifically for Annastat to demonstrate how a tailored online presence could present its business and services.',
-    technologies: ['React', 'TypeScript', 'CSS'],
-    status: 'CONCEPT',
-    github: '',
-    demo: '',
-  },
 ]
 
 {/*
