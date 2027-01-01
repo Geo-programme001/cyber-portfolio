@@ -1357,42 +1357,58 @@ a {
 
 
 .project-card--featured {
-  grid-column: auto;
-  min-height: 0;
-  justify-content: flex-start;
-  padding: 26px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "top preview"
+    "category preview"
+    "title preview"
+    "description preview"
+    "tech preview"
+    "links preview"
+    "domain preview";
+  column-gap: 32px;
+  row-gap: 0;
+  padding: 30px;
   background: #07100b;
   border: 1px solid var(--green);
 }
 
+.project-card--featured .project-card-top {
+  grid-area: top;
+}
 
-/* Screenshot behind the content */
+.project-card--featured .featured-project-preview {
+  grid-area: preview;
+  align-self: stretch;
+  min-height: 320px;
+  margin: 0;
+  aspect-ratio: auto;
+}
 
-.project-card--featured::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
+.project-card--featured .project-category {
+  grid-area: category;
+}
 
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(4, 10, 7, 0.94) 0%,
-      rgba(4, 10, 7, 0.76) 38%,
-      rgba(4, 10, 7, 0.18) 100%
-    ),
-    url("/images/ajep-apparels.png");
+.project-card--featured h3 {
+  grid-area: title;
+}
 
-  
-background-size: auto, contain;
-background-position: center, center right;
-background-repeat: no-repeat;
-  opacity: 1;
-  transition: transform 0.5s ease;
+.project-card--featured .project-description {
+  grid-area: description;
+}
+
+.project-card--featured .project-tech {
+  grid-area: tech;
+}
+
+.project-card--featured .project-links {
+  grid-area: links;
+}
+
+.project-card--featured .project-domain {
+  grid-area: domain;
 }
 
 /* Subtle cyber grid overlay */
@@ -1428,7 +1444,7 @@ background-repeat: no-repeat;
 }
 
 .project-card--featured h3 {
-  max-width: 680px;
+  max-width: 100%;
   font-size: clamp(2rem, 5vw, 3.8rem);
   letter-spacing: -0.04em;
   text-transform: uppercase;
@@ -1451,10 +1467,6 @@ background-repeat: no-repeat;
 .project-card--featured:hover {
   border-color: #41ffa3;
   box-shadow: 0 0 28px rgba(65, 255, 163, 0.1);
-}
-
-.project-card--featured:hover::before {
-  transform: scale(1.025);
 }
 
 .project-domain {
@@ -1487,19 +1499,24 @@ background-repeat: no-repeat;
   }
 
   .project-card--featured {
-    grid-column: auto;
-    min-height: 420px;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "preview"
+      "category"
+      "title"
+      "description"
+      "tech"
+      "links"
+      "domain";
     padding: 24px 22px;
   }
 
-  .project-card--featured::before {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(4, 10, 7, 0.78),
-        rgba(4, 10, 7, 0.95)
-      ),
-      url("/images/ajep-apparels.png") center / cover no-repeat;
+  .project-card--featured .featured-project-preview {
+    min-height: 0;
+    margin-bottom: 20px;
+    aspect-ratio: 16 / 9;
   }
 
   .project-card--featured h3 {
@@ -1510,13 +1527,11 @@ background-repeat: no-repeat;
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card--featured::before {
+  .project-card {
     transition: none;
   }
 
-  .project-card:hover,
-  .project-card--featured:hover::before {
+  .project-card:hover {
     transform: none;
   }
 }
@@ -1575,14 +1590,3 @@ background-repeat: no-repeat;
   letter-spacing: 0.08em;
 }
 
-/* Mobile preview */
-@media (max-width: 700px) {
-  .featured-project-preview {
-    aspect-ratio: 4 / 3;
-    margin-bottom: 20px;
-  }
-
-  .featured-project-preview img {
-    object-fit: contain;
-  }
-}
